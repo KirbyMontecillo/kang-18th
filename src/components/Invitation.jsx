@@ -64,6 +64,7 @@ export default function Invitation() {
           <div className="ticket">
             <p className="marker">DECEMBER 16, 2026</p>
             <p className="grunge mid">3:00 PM</p>
+            <p className="grunge mid">@kang's crib ✶ cogon pardo</p>
           </div>
         </div>
       </div>
