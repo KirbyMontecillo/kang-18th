@@ -41,7 +41,7 @@ export default function Invitation() {
             alt="Kang's 18th birthday invitation. Save the date: 16th December at 3pm. Wear punk outfit! Don't overkill. Strictly no pink."
           />
         </button>
-        <figcaption className="hand">tap to zoom ✶</figcaption>
+        <figcaption className="hand">scroll down for more info✶</figcaption>
         <a className="btn dl" href="/images/invitation.jpg" download="kang-18th-invitation.jpg">SAVE THE INVITE</a>
       </figure>
       {zoom && (
