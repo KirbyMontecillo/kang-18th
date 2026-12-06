@@ -1,8 +1,8 @@
 const INSPO = [
-  { src: "/inspo-1.jpg", r: "-4deg" },
-  { src: "/inspo-2.jpg", r: "3deg" },
-  { src: "/inspo-3.jpg", r: "2deg" },
-  { src: "/inspo-4.jpg", r: "-3deg" },
+  { src: "/images/inspo-1.jpg", r: "-4deg" },
+  { src: "/images/inspo-2.jpg", r: "3deg" },
+  { src: "/images/inspo-3.jpg", r: "2deg" },
+  { src: "/images/inspo-4.jpg", r: "-3deg" },
 ];
 
 export default function DressCode() {
