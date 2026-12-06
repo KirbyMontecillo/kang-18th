@@ -14,7 +14,7 @@ export default function MusicToggle() {
   return (
     <>
       {/* Add your own licensed file at public/audio/music.mp3 */}
-      <audio ref={ref} src="/audio/music.mp3" loop preload="none" onError={() => setMissing(true)} />
+      <audio ref={ref} src="/audio/sk8er-boi.mp3" loop preload="none" onError={() => setMissing(true)} />
       <button className="music" onClick={toggle} title={missing ? "Add public/audio/music.mp3" : "Toggle music"}>
         {missing ? "🔇" : on ? "🔊" : "🎸"}
       </button>

@@ -13,7 +13,6 @@ const PICS = [
 const NOTES = [
   { t: "serving looks ♥", r: -6, top: "0%", left: "2%" },
   { t: "attitude lvl 100", r: 5, top: "1%", right: "1%" },
-  { t: "that's me! ↑", r: -4, top: "58%", left: "36%" },
   { t: "so tiny lol", r: 4, top: "83%", left: "1%" },
   { t: "my first phone lol", r: -5, top: "83%", right: "1%" },
   { t: "derp :P", r: 5, top: "96%", left: "40%" },
@@ -51,7 +50,7 @@ export default function Invitation() {
         </div>
       )}
       <div className="chain" />
-      <p className="tape">MY SCRAPBOOK ✶</p>
+      <p className="tape">ME ✶</p>
       <div className="cluster">
         {PICS.map((p) => (
           <img
