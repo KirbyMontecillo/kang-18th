@@ -2,7 +2,7 @@ import { useState } from "react";
 import { saveRsvp } from "../supabase.js";
 
 export default function Rsvp() {
-  const [form, setForm] = useState({ name: "", attending: "", guests: 1, message: "" });
+  const [form, setForm] = useState({ name: "", attending: "", message: "" });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | done | error
   const [sent, setSent] = useState(null);
@@ -13,8 +13,6 @@ export default function Rsvp() {
     const e = {};
     if (form.name.trim().length < 2) e.name = "Gotta know who you are! (min 2 letters)";
     if (!form.attending) e.attending = "Pick one!";
-    const g = Number(form.guests);
-    if (form.attending === "yes" && (!Number.isInteger(g) || g < 1 || g > 10)) e.guests = "Guests: 1 to 10.";
     if (form.message.length > 500) e.message = "Max 500 characters.";
     return e;
   }
@@ -28,7 +26,7 @@ export default function Rsvp() {
     const row = {
       full_name: form.name.trim(),
       attending: form.attending === "yes",
-      guests: form.attending === "yes" ? Number(form.guests) : 0,
+      guests: form.attending === "yes" ? 1 : 0,
       message: form.message.trim() || null,
     };
     try {
@@ -48,7 +46,7 @@ export default function Rsvp() {
           <h2 className="grunge mid">{sent.attending ? `ROCK ON, ${sent.full_name.toUpperCase()}!` : `BUMMER, ${sent.full_name.toUpperCase()}.`}</h2>
           <p className="marker">
             {sent.attending
-              ? `You + ${sent.guests - 1} guest${sent.guests - 1 === 1 ? "" : "s"} are on the list. Dec 16, 3:00 PM. Wear PUNK. NO PINK!`
+              ? "You're on the list. Dec 16, 3:00 PM. Wear PUNK. NO PINK!"
               : "Thanks for letting Kang know. You'll be missed!"}
           </p>
         </div>
@@ -75,13 +73,6 @@ export default function Rsvp() {
           </label>
           {errors.attending && <em>{errors.attending}</em>}
         </fieldset>
-
-        {form.attending === "yes" && (
-          <label>NUMBER OF GUESTS (including you)
-            <input type="number" min="1" max="10" value={form.guests} onChange={(e) => set("guests", e.target.value)} />
-            {errors.guests && <em>{errors.guests}</em>}
-          </label>
-        )}
 
         <label>MESSAGE (optional)
           <textarea rows="3" value={form.message} onChange={(e) => set("message", e.target.value)} maxLength={500} />
