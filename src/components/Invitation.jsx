@@ -11,11 +11,11 @@ const PICS = [
 ];
 
 const NOTES = [
-  { t: "serving looks ♥", r: -6, top: "0%", left: "2%" },
-  { t: "attitude lvl 100", r: 5, top: "1%", right: "1%" },
-  { t: "so tiny lol", r: 4, top: "83%", left: "1%" },
-  { t: "my first phone lol", r: -5, top: "83%", right: "1%" },
-  { t: "derp :P", r: 5, top: "96%", left: "40%" },
+  { t: "CHAOS IN CUTE FORM ♥", r: -6, top: "0%", left: "2%" },
+  { t: "PUNK ROCK PRINCESS", r: 5, top: "1%", right: "1%" },
+  { t: "attitude lvl 100", r: 4, top: "83%", left: "1%" },
+  { t: "LITTLE MENACE", r: -5, top: "83%", right: "1%" },
+  { t: "SASSY SINCE BIRTH :P", r: 5, top: "96%", left: "40%" },
 ];
 
 export default function Invitation() {
@@ -50,7 +50,7 @@ export default function Invitation() {
         </div>
       )}
       <div className="chain" />
-      <p className="tape">ME ✶</p>
+      <p className="tape">THE BRAT ARCHIVES ✶</p>
       <div className="cluster">
         {PICS.map((p) => (
           <img
