@@ -1,21 +1,42 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function MusicToggle() {
   const ref = useRef(null);
   const [on, setOn] = useState(false);
   const [missing, setMissing] = useState(false);
 
-  async function toggle() {
+  useEffect(() => {
     const a = ref.current;
-    if (on) { a.pause(); setOn(false); return; }
-    try { await a.play(); setOn(true); } catch { setMissing(true); }
+    const events = ["pointerdown", "keydown", "touchend"];
+    const cleanup = () => events.forEach((e) => window.removeEventListener(e, unlock));
+    const unlock = (e) => {
+      if (e.target.closest?.(".music")) return; // let the button handle itself
+      a.play().then(cleanup).catch(() => {});
+    };
+
+    a.play().then(cleanup).catch(() => {}); // try instantly
+    events.forEach((e) => window.addEventListener(e, unlock));
+    return cleanup;
+  }, []);
+
+  function toggle() {
+    const a = ref.current;
+    if (a.paused) a.play().catch(() => setMissing(true));
+    else a.pause();
   }
 
   return (
     <>
-      {/* Add your own licensed file at public/audio/music.mp3 */}
-      <audio ref={ref} src="/audio/sk8er-boi.mp3" loop preload="none" onError={() => setMissing(true)} />
-      <button className="music" onClick={toggle} title={missing ? "Add public/audio/music.mp3" : "Toggle music"}>
+      <audio
+        ref={ref}
+        src="/audio/sk8er-boi.mp3"
+        loop
+        preload="auto"
+        onPlay={() => setOn(true)}
+        onPause={() => setOn(false)}
+        onError={() => setMissing(true)}
+      />
+      <button className="music" onClick={toggle} title={missing ? "Music file not found" : "Toggle music"}>
         {missing ? "🔇" : on ? "🔊" : "🎸"}
       </button>
     </>
