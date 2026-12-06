@@ -60,11 +60,10 @@ export default function Invitation() {
           <p className="hand tilt">18 years of chaos ✶</p>
         </div>
         <div>
-          <p className="hand">Save the date:<br />16th December at 3pm</p>
+          <p className="hand">Save the date:<br />16th December at 3pm @kang's crib ✶ cogon pardo</p>
           <div className="ticket">
             <p className="marker">DECEMBER 16, 2026</p>
             <p className="grunge mid">3:00 PM</p>
-            <p className="grunge mid">@kang's crib ✶ cogon pardo</p>
           </div>
         </div>
       </div>
