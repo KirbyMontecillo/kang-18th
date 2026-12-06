@@ -1,7 +1,7 @@
 const NAMES = [
   "Emem", "Jinyl", "Yasmin", "Marie", "Cham", "Ate Jhanna",
   "Chai", "Belle", "Jerik", "Vanah", "Darlyn", "Kate",
-  "Khaye", "Zoe", "Rebecca", "Momay", "Kylie", "Kyrk/Pia",
+  "Khaye", "Zoe", "Rebecca", "Shaun", "Klyd", "Kherzly",
 ];
 const ROT = [-4, 3, -2, 5, -5, 2, 4, -3, 3, -6, 2, -3, 5, -4, 3, -2, 4, -5];
 const STICKERS = ["★", "🖤", "💀", "🧷", "⛓", "✦"];
