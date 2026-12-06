@@ -21,9 +21,9 @@ export default function App() {
 
   return (
     <>
-      <MusicToggle />
       {phase !== "closed" && (
         <main className="reveal">
+          <MusicToggle />
           <Invitation />
           <div className="rip" />
           <DressCode />

@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 // l / t / w are percentages of the square photo cluster; r is rotation in degrees.
 const PICS = [
   { f: "hat", alt: "Kang in a hat and green polka-dot dress", l: 1, t: 3, w: 36, r: -5, z: 2 },
@@ -19,36 +17,21 @@ const NOTES = [
 ];
 
 export default function Invitation() {
-  const [zoom, setZoom] = useState(false);
-
-  useEffect(() => {
-    if (!zoom) return;
-    const onKey = (e) => e.key === "Escape" && setZoom(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [zoom]);
-
   return (
     <section className="paperpink glitter invite">
       <h2 className="tape">HEY YOU! YOU'RE INVITED!</h2>
       <figure className="poster">
         <span className="tp" style={{ "--r": "-14deg", left: "-4%", top: "-1.5%" }} />
         <span className="tp" style={{ "--r": "12deg", right: "-4%", top: "-1.5%" }} />
-        <button className="posterbtn" onClick={() => setZoom(true)} aria-label="View the invitation full size">
+        <div className="posterbtn">
           <img
             src="/images/invitation.jpg"
             alt="Kang's 18th birthday invitation. Save the date: 16th December at 3pm. Wear punk outfit! Don't overkill. Strictly no pink."
           />
-        </button>
+        </div>
         <figcaption className="hand">scroll down for more info✶</figcaption>
         <a className="btn dl" href="/images/invitation.jpg" download="kang-18th-invitation.jpg">SAVE THE INVITE</a>
       </figure>
-      {zoom && (
-        <div className="lightbox" onClick={() => setZoom(false)}>
-          <img src="/images/invitation.jpg" alt="Kang's 18th birthday invitation, full size" />
-          <button className="btn closebtn" onClick={() => setZoom(false)}>✕ CLOSE</button>
-        </div>
-      )}
       <div className="chain" />
       <p className="tape">THE BRAT ARCHIVES ✶</p>
       <div className="cluster">
