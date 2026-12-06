@@ -1,0 +1,18 @@
+.cluster { position: relative; width: min(94%, 640px); aspect-ratio: 1; margin: 1.5rem auto 2.5rem; }
+.pic { position: absolute; height: auto; transform: rotate(var(--r)); filter: drop-shadow(4px 6px 0 rgba(0,0,0,.35)); transition: transform .25s; }
+.pic:hover { transform: rotate(0) scale(1.05); z-index: 9 !important; }
+.cluster .skull { position: absolute; width: clamp(48px, 11vw, 84px); }
+.lower { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center; max-width: 760px; margin: 0 auto; padding: 0 1rem; }
+.opening .opic { position: absolute; width: clamp(80px, 20vw, 160px); height: auto; filter: drop-shadow(4px 5px 0 rgba(0,0,0,.4)); }
+.opening .o1 { bottom: 5%; left: 3%; transform: rotate(-9deg); }
+.opening .o2 { top: 5.5rem; right: 3%; transform: rotate(8deg); }
+
+/* Exact invitation poster */
+.poster { position: relative; width: min(88%, 460px); margin: 2rem auto 1rem; transform: rotate(-1.5deg); }
+.posterbtn { display: block; width: 100%; padding: 0; border: 10px solid #fff; background: #fff; box-shadow: 8px 8px 0 #111; cursor: zoom-in; }
+.posterbtn img { display: block; width: 100%; height: auto; }
+.poster figcaption { margin: .9rem 0 .6rem; }
+.dl { display: inline-block; text-decoration: none; font-size: 1.15rem; background: #111; color: #ff4d9a; border-color: #fff; box-shadow: 5px 5px 0 #ff1493; }
+.lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,.93); display: grid; place-items: center; padding: 3.5rem 1rem 1rem; cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.closebtn { position: absolute; top: .8rem; right: .8rem; font-size: 1rem; padding: .4rem 1rem; }
