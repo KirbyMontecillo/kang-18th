@@ -26,10 +26,10 @@ export default function Invitation() {
         <div className="posterbtn">
           <img
             src="/images/invitation.jpg"
-            alt="Kang's 18th birthday invitation. Save the date: 16th December at 3pm. Wear punk outfit! Don't overkill. Strictly no pink."
+            alt="Kang's 18th birthday invitation. Save the date: 16th December at 3pm @kang's crib. Wear punk outfit! Don't overkill. Strictly no pink."
           />
         </div>
-        <figcaption className="hand">scroll down for more info✶</figcaption>
+        <figcaption className="hand">MORE CHAOS BELOW ↓✶</figcaption>
         <a className="btn dl" href="/images/invitation.jpg" download="kang-18th-invitation.jpg">SAVE THE INVITE</a>
       </figure>
       <div className="chain" />
